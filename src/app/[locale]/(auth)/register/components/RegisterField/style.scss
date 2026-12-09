@@ -1,0 +1,95 @@
+.register-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-width: 0;
+
+  .ant-form-item {
+    margin: 0;
+  }
+
+  .register-field__label {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--loginInk);
+  }
+
+  .register-field__required {
+    color: #c2410c;
+  }
+
+  .register-field__control.ant-input,
+  .register-field__control.ant-input-affix-wrapper,
+  .register-field__control.ant-picker,
+  .register-field__control.ant-select {
+    width: 100%;
+    height: 5.2rem;
+    border: 0.15rem solid var(--loginBorder);
+    border-radius: 1.2rem;
+    background: var(--colorWhite);
+    font-family: inherit;
+    font-size: 1.6rem;
+    color: var(--loginInk);
+    box-shadow: none;
+  }
+
+  .register-field__control.ant-input,
+  .register-field__control.ant-input-affix-wrapper {
+    padding: 0 1.6rem;
+
+    input.ant-input {
+      font-family: inherit;
+      font-size: 1.6rem;
+      color: var(--loginInk);
+    }
+  }
+
+  .register-field__control.ant-picker {
+    padding: 0 1.6rem;
+
+    input {
+      font-family: inherit;
+      font-size: 1.6rem;
+      color: var(--loginInk);
+    }
+  }
+
+  .register-field__control.ant-select {
+    .ant-select-content,
+    .ant-select-placeholder,
+    .ant-select-selection-item {
+      font-family: inherit;
+      font-size: 1.6rem;
+    }
+  }
+
+  .register-field__control.ant-picker:hover,
+  .register-field__control.ant-input:hover,
+  .register-field__control.ant-input-affix-wrapper:hover,
+  .register-field__control.ant-select:hover {
+    border-color: var(--loginBorder);
+  }
+
+  .register-field__control.ant-picker-focused,
+  .register-field__control.ant-input:focus,
+  .register-field__control.ant-input-affix-wrapper:focus-within,
+  .register-field__control.ant-select-focused {
+    border-color: var(--loginBorder);
+    box-shadow: 0 0 0 0.3rem var(--loginAccentRing);
+  }
+
+  .ant-form-item-has-error {
+    .register-field__control.ant-input,
+    .register-field__control.ant-input-affix-wrapper,
+    .register-field__control.ant-picker,
+    .register-field__control.ant-select {
+      border-color: var(--loginError);
+    }
+  }
+
+  .ant-form-item-explain-error {
+    margin-top: 0.8rem;
+    font-size: 1.3rem;
+    color: var(--loginError);
+  }
+}

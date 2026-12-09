@@ -1,0 +1,64 @@
+.register-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 7.2rem;
+  padding: 0 4.8rem;
+
+  .register-header__logo {
+    display: flex;
+    align-items: center;
+  }
+
+  // Logo ngang (tỉ lệ ~2:1), cố định chiều cao, chiều rộng theo tỉ lệ ảnh.
+  .register-header__logo-image {
+    width: auto;
+    height: 3.6rem;
+  }
+
+  .register-header__login {
+    margin: 0;
+    font-size: 1.4rem;
+    color: var(--loginMuted);
+
+    a {
+      font-weight: 600;
+      color: var(--loginInk);
+
+      &:hover {
+        color: var(--loginMuted);
+      }
+    }
+  }
+
+  .register-header__close {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    color: var(--loginInk);
+  }
+
+  @media only screen and (max-width: 1024px) {
+    padding: 0 2.4rem;
+  }
+
+  // Mobile: link "Đăng nhập" nằm cuối form, header chỉ còn logo + nút đóng.
+  @media only screen and (max-width: 600px) {
+    height: 6rem;
+    padding: 0 0.8rem 0 2rem;
+
+    .register-header__logo-image {
+      height: 2.8rem;
+    }
+
+    .register-header__login {
+      display: none;
+    }
+
+    .register-header__close {
+      display: inline-flex;
+    }
+  }
+}
