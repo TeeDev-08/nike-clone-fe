@@ -31,9 +31,7 @@
       "@layout/*": ["./src/layout/*"],
       "@assets/*": ["./src/assets/*"],
       "@helper/*": ["./src/shared/helper/*"],
-      "@shared/*": ["./src/shared/*"],
-      "@render": ["./src/render"],
-      "@render/*": ["./src/render/*"]
+      "@shared/*": ["./src/shared/*"]
     }
   },
   "include": [

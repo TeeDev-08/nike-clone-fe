@@ -52,7 +52,6 @@ export const CONFIG = {
     '/telemetry/v1/events',
   TELEMETRY_RELEASE: process.env.NEXT_PUBLIC_TELEMETRY_RELEASE || 'development',
 
-  BUILD_UI: process.env.BUILD_UI === 'true', // chỉ render-blocks.tsx (server component) đọc
   MOBILE_WIDTH: 600,
   TABLET_WIDTH: 1024,
   API_KEY_GG_MAP:
