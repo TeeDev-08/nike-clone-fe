@@ -1,0 +1,249 @@
+.about-us {
+  width: 100%;
+  overflow: hidden;
+  // background: var(--colorPrimary);
+  color: var(--colorTitle);
+  position: relative;
+  display: block;
+
+  // &.about-us--bgPink {
+  //   background: var(--colorPrimary);
+  // }
+
+  .about-us__overlay {
+    display: none;
+  }
+
+  &.about-us--bgPink {
+    background: url('/assets/images/bg-about-us.webp') top center / 101% 101% no-repeat;
+    .about-us__overlay {
+      display: block;
+      position: absolute;
+      z-index: 0;
+      width: 46.9762rem;
+      height: 55.003rem;
+      opacity: 0.28;
+      pointer-events: none;
+      bottom: 0;
+      left: 0;
+
+      img {
+        object-fit: contain;
+      }
+    }
+  }
+
+  .about-us__inner {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    width: 100%;
+    max-width: var(--maxWithPage);
+    min-height: 86.4rem;
+    margin: 0 auto;
+    padding: 14rem 0;
+  }
+
+  .about-us__column--left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8.3rem;
+    width: 64.5rem;
+  }
+
+  .about-us__column--right {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 53.4rem;
+    // gap: 12rem;
+  }
+
+  .about-us__heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+    width: 100%;
+  }
+
+  .about-us__eyebrow {
+    color: var(--colorTitle);
+    font-family: var(--font-MTDValky) !important;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.8rem;
+    letter-spacing: 0.18rem;
+    text-transform: uppercase;
+  }
+
+  .about-us__title {
+    margin: 0;
+    color: var(--colorTitle);
+    font-family: var(--font-MTDValky) !important;
+    font-size: 5.7rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.18rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    padding-bottom: 0;
+  }
+
+  .about-us__image-box {
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .about-us__image-box--banquet {
+    width: 45.1rem;
+    height: 62.5rem;
+    margin-left: auto;
+  }
+
+  .about-us__image-box--couple {
+    width: 100%;
+    height: 62.7rem;
+  }
+
+  .about-us__image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  .about-us__description {
+    max-width: 53.1rem;
+    margin: 0;
+    color: var(--colorText);
+    font-family: var(--font-manrope);
+    font-size: 1.7rem;
+    font-weight: 400;
+    line-height: 1.7;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .about-us {
+    .about-us__inner {
+      width: 100%;
+      min-height: 70rem;
+      padding: 7.2rem 0;
+    }
+
+    .about-us__column--left {
+      gap: 3.2rem;
+    }
+
+    .about-us__column--right {
+      padding-left: 4.6rem;
+    }
+
+    .about-us__title {
+      font-size: 4rem;
+      letter-spacing: 0;
+      -webkit-line-clamp: 3;
+    }
+
+    .about-us__image-box--banquet {
+      width: 100%;
+      height: 47rem;
+      margin-left: 0;
+    }
+
+    .about-us__image-box--couple {
+      height: 48rem;
+    }
+
+    .about-us__description {
+      margin-bottom: 0;
+      font-size: 1.5rem;
+      line-height: 1.65;
+    }
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .about-us {
+    position: relative;
+
+    &.about-us--bgPink {
+      .about-us__overlay {
+        width: 12.7899rem;
+        height: 15.0315rem;
+        bottom: unset;
+        left: 0;
+        top: 15rem;
+
+        img {
+          object-fit: contain;
+        }
+      }
+    }
+
+    .about-us__inner {
+      display: block;
+      width: 100%;
+      min-height: 0;
+      padding: 6.4rem 0;
+    }
+
+    .about-us__column {
+      display: block;
+    }
+
+    .about-us__column--left {
+      width: 100%;
+    }
+    .about-us__column--right {
+      padding-left: 0;
+      width: 100%;
+    }
+
+    .about-us__heading {
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+    }
+
+    .about-us__eyebrow {
+      font-size: 1.4rem;
+      line-height: 1.8rem;
+    }
+
+    .about-us__title {
+      max-width: 100%;
+      font-size: 2.6rem;
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    .about-us__image-box--banquet {
+      width: 21rem;
+      height: 29.1rem;
+      margin: 0 0 0 auto;
+    }
+
+    .about-us__image-box--couple {
+      width: 26.6rem;
+      height: 32.1rem;
+      margin-top: -14.5rem;
+    }
+
+    .about-us__description {
+      max-width: 100%;
+      margin: 2.2rem 3.2rem 0 0;
+      font-size: 1.4rem;
+      line-height: 2.2rem;
+    }
+  }
+}

@@ -1,0 +1,154 @@
+image: registry.altamedia.vn/website-dam-sen/website-thuy-ta-restaurant/landing-page:ci
+
+stages:
+  - install
+  - build
+  - build_main
+  - release
+  - deploy
+
+# install npm dependencies so it'll be cache in subsequent jobs..
+# note: we can't do this in linting stage as in that stage, 2 jobs run concurrently and both need node_modules
+install_dependencies:
+  stage: install
+  script:
+    - yarn
+  cache:
+    key: ${CI_COMMIT_REF_SLUG} # only apply for current branch
+    paths:
+      - node_modules/
+    policy: pull-push
+  artifacts:
+    paths:
+      - 'node_modules'
+    expire_in: '10 days'
+  only:
+    changes:
+      - package.json
+      - yarn.lock
+      - package-lock.json
+
+build_debug:
+  dependencies:
+    - install_dependencies
+  environment:
+    name: debug
+    url: https://thuyta-restaurant.dev.altasoftware.vn
+  stage: build
+  tags:
+    - kcn-dev
+  only:
+    - debug
+  script:
+    - "[ ! -d './node_modules' ] && yarn"
+    - cp $ENV_FILE .env.local
+    - npm run build
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker build --tag $CI_REGISTRY_IMAGE:v-$CI_COMMIT_SHORT_SHA .
+    - docker push $CI_REGISTRY_IMAGE:v-$CI_COMMIT_SHORT_SHA
+    - docker tag $CI_REGISTRY_IMAGE:v-$CI_COMMIT_SHORT_SHA $CI_REGISTRY_IMAGE:debug
+    - docker push $CI_REGISTRY_IMAGE:debug
+
+deploy_debug:
+  dependencies: []
+  stage: deploy
+  cache: {}
+  environment:
+    name: debug
+    url: https://thuyta-restaurant.dev.altasoftware.vn
+  tags:
+    - kcn-dev
+  variables:
+    # We do not need the source code here. Just playing with Docker.
+    GIT_STRATEGY: none
+  only:
+    - debug
+  script:
+    # chạy ssh-agent tương ứng với Gitlab Runner hiện tại
+    - eval $(ssh-agent -s)
+
+    # thêm nội dung của biến SSH_PRIVATE_KEY vào agent store
+    - bash -c 'ssh-add <(echo "$SSH_KEY")'
+
+    # tạo folder ~/.ssh
+    - mkdir -p ~/.ssh
+
+    # Scan lấy SSH Host key cho địa chỉ IP server
+    # Được kết quả bao nhiêu thì thêm vào file known_hosts
+    - ssh-keyscan -H $SSH_HOST >> ~/.ssh/known_hosts
+
+    # Sửa lại quyền của file known_hosts
+    - chmod 644 ~/.ssh/known_hosts
+
+    # Thực hiện SSH vào server, login vào Registry, chuyển tới folder project
+    # Down project, pull image về, up project và xoá đi image cũ
+    - >
+      ssh $SSH_USER@$SSH_HOST "docker login -u ${CI_REGISTRY_USER} -p ${CI_REGISTRY_PASSWORD}
+      ${CI_REGISTRY}; cd ${PATH_TO_PROJECT}; docker-compose down; docker pull
+      ${CI_REGISTRY_IMAGE}:debug; docker-compose up -d; docker image prune -f;"
+
+# build_develop:
+#   dependencies:
+#     - install_dependencies
+#   environment:
+#     name: develop
+#     url: https://thuyta-restaurant.dev.altasoftware.vn
+#   stage: build
+#   tags:
+#     - kcn-dev
+#   only:
+#     - develop
+#   script:
+#     - "[ ! -d './node_modules' ] && yarn"
+#     - cp $ENV_FILE .env.local
+#     - npm run build
+#     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+#     - docker build --tag $CI_REGISTRY_IMAGE:v-$CI_COMMIT_SHORT_SHA .
+#     - docker push $CI_REGISTRY_IMAGE:v-$CI_COMMIT_SHORT_SHA
+#     - docker tag $CI_REGISTRY_IMAGE:v-$CI_COMMIT_SHORT_SHA $CI_REGISTRY_IMAGE:develop
+#     - docker push $CI_REGISTRY_IMAGE:develop
+#
+# deploy_develop:
+#   dependencies: []
+#   stage: deploy
+#   cache: {}
+#   environment:
+#     name: develop
+#     url: https://thuyta-restaurant.dev.altasoftware.vn
+#   tags:
+#     - kcn-dev
+#   variables:
+#     GIT_STRATEGY: none
+#   only:
+#     - develop
+#   script:
+#     - eval $(ssh-agent -s)
+#     - bash -c 'ssh-add <(echo "$SSH_KEY")'
+#     - mkdir -p ~/.ssh
+#     - ssh-keyscan -H $SSH_HOST >> ~/.ssh/known_hosts
+#     - chmod 644 ~/.ssh/known_hosts
+#     - >
+#       ssh $SSH_USER@$SSH_HOST "docker login -u ${CI_REGISTRY_USER} -p ${CI_REGISTRY_PASSWORD}
+#       ${CI_REGISTRY}; cd ${PATH_TO_PROJECT}; docker-compose down; docker pull
+#       ${CI_REGISTRY_IMAGE}:develop; docker-compose up -d; docker image prune -f;"
+
+build_main:
+  dependencies:
+    - install_dependencies
+  environment:
+    name: main
+    url: https://thuyta-restaurant.dev.altasoftware.vn
+  stage: build_main
+  tags:
+    - kcn
+  only:
+    - main
+  script:
+    - "[ ! -d './node_modules' ] && yarn"
+    - cp $PROD_ENV_FILE .env.local
+    - npm run build
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker build --tag $CI_REGISTRY_IMAGE:v-$CI_COMMIT_SHORT_SHA .
+    - docker push $CI_REGISTRY_IMAGE:v-$CI_COMMIT_SHORT_SHA
+    - docker tag $CI_REGISTRY_IMAGE:v-$CI_COMMIT_SHORT_SHA $CI_REGISTRY_IMAGE:main
+    - docker push $CI_REGISTRY_IMAGE:main

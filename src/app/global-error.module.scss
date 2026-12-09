@@ -1,0 +1,7 @@
+// Chỉ còn reset cho <body> — phần layout/màu sắc thật sự nằm ở
+// @shared/components/ErrorState (dùng chung được cho các trang lỗi khác sau này).
+.body {
+  margin: 0;
+  color: #282828;
+  font-family: var(--font-manrope), Arial, sans-serif;
+}

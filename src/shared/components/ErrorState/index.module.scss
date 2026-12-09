@@ -1,0 +1,374 @@
+// Dự án này KHÔNG có html { font-size: 62.5% } — 1rem = 16px mặc định trình duyệt (khác quy ước
+// 1rem = 10px của nơi thiết kế này được mang sang). Mọi giá trị rem bên dưới đã quy đổi ×0.625 so
+// với bản gốc để giữ đúng kích thước pixel hiển thị, KHÔNG copy nguyên rem — copy nguyên sẽ to hơn
+// 1.6 lần dự tính (border/line hairline dùng 0.1rem/0.2rem cố tình giữ nguyên, khớp quy ước viền
+// mỏng đã dùng sẵn trong toàn dự án, không phải giá trị cần quy đổi theo kích thước).
+
+@keyframes errorStateEnter {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes errorStateCodeFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -0.6rem, 0);
+  }
+}
+
+// @keyframes errorStateScan {
+//   from {
+//     transform: translateX(-120%);
+//   }
+
+//   to {
+//     transform: translateX(240%);
+//   }
+// }
+
+// Tông đỏ/danger — thay cho xanh lá (báo hiệu "an toàn/thành công") của bản gốc, đúng ngữ nghĩa
+// đây là trang báo lỗi. Khối tối bên trái giữ nguyên trung tính (navy), không đổi theo brand nào.
+.wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  // padding: 2.5rem 1.25rem;
+  background: linear-gradient(135deg, rgba(254, 242, 242, 0.96), rgba(248, 250, 252, 0.88)), #ffffff;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(15, 23, 42, 0.05) 0.1rem, transparent 0.1rem),
+      linear-gradient(rgba(15, 23, 42, 0.05) 0.1rem, transparent 0.1rem);
+    background-size: 2.5rem 2.5rem;
+    mask-image: linear-gradient(120deg, transparent 0%, #000 18%, #000 78%, transparent 100%);
+    opacity: 0.8;
+  }
+}
+
+.layout {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 58.8rem;
+  min-height: 30rem;
+  display: grid;
+  grid-template-columns: minmax(18.8rem, 26.3rem) minmax(0, 32.5rem);
+  overflow: hidden;
+  border: 0.1rem solid rgba(226, 232, 240, 0.96);
+  border-radius: 1.75rem;
+  background: #ffffff;
+  box-shadow:
+    0 2rem 5rem rgba(15, 23, 42, 0.12),
+    0 0.1rem 0 rgba(255, 255, 255, 0.9) inset;
+  animation: errorStateEnter 0.56s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 38%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(220, 38, 38, 0.2), transparent);
+    transform: translateX(-120%);
+    // animation: errorStateScan 3.8s ease-in-out 0.2s infinite;
+    pointer-events: none;
+  }
+}
+
+.visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 3rem;
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.92)), #0f172a;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0.1rem, transparent 0.1rem),
+      linear-gradient(rgba(255, 255, 255, 0.08) 0.1rem, transparent 0.1rem);
+    background-size: 2rem 2rem;
+    opacity: 0.24;
+  }
+}
+
+.codeLabel {
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.code {
+  position: relative;
+  z-index: 1;
+  color: #ffffff;
+  font-size: 6rem;
+  font-weight: 700;
+  line-height: 0.86;
+  text-shadow:
+    0.5rem 0.5rem 0 rgba(220, 38, 38, 0.7),
+    1rem 1rem 0 rgba(255, 255, 255, 0.08);
+  animation: errorStateCodeFloat 4.6s ease-in-out infinite;
+}
+
+.trace {
+  position: absolute;
+  width: 20rem;
+  height: 0.2rem;
+  background: linear-gradient(90deg, transparent, rgba(220, 38, 38, 0.72), transparent);
+}
+
+.traceOne {
+  top: 7.5rem;
+  transform: rotate(-16deg);
+}
+
+.traceTwo {
+  bottom: 6.3rem;
+  transform: rotate(-16deg);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  min-width: 0;
+  padding: 4rem;
+}
+
+.eyebrow {
+  margin-bottom: 0.9rem;
+  color: #dc2626;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  max-width: 28.8rem;
+  color: #0f172a;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.description {
+  max-width: 26.9rem;
+  margin: 1.25rem 0 0;
+  color: #64748b;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.25rem;
+}
+
+.buttonPrimary,
+.buttonSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  height: 3.25rem;
+  min-width: 11.25rem;
+  padding: 0 2rem;
+  border: 0;
+  border-radius: 999rem;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.buttonPrimary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 48%, #7f1d1d 100%);
+  box-shadow:
+    0 1rem 2rem rgba(220, 38, 38, 0.28),
+    inset 0 0.1rem 0 rgba(255, 255, 255, 0.38);
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -70%;
+    width: 48%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.42s ease;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: linear-gradient(135deg, #f87171 0%, #dc2626 48%, #7f1d1d 100%);
+    box-shadow:
+      0 1.25rem 2.5rem rgba(220, 38, 38, 0.36),
+      inset 0 0.1rem 0 rgba(255, 255, 255, 0.42);
+    transform: translateY(-0.1rem);
+
+    &::before {
+      left: 122%;
+    }
+
+    .buttonArrow {
+      transform: translateX(0.2rem);
+    }
+  }
+
+  &:active {
+    box-shadow: 0 0.6rem 1.25rem rgba(220, 38, 38, 0.24);
+    transform: translateY(0);
+  }
+}
+
+.buttonSecondary {
+  background: transparent;
+  border: 0.1rem solid #d1d5db;
+  color: #1f2937;
+
+  &:hover,
+  &:focus-visible {
+    background: #f3f4f6;
+  }
+}
+
+.buttonText {
+  position: relative;
+  z-index: 1;
+  color: #ffffff;
+}
+
+.buttonSecondary .buttonText {
+  color: #1f2937;
+}
+
+.buttonArrow {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: transform 0.2s ease;
+
+  &::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 0.2rem solid #ffffff;
+    border-top: 0.2rem solid #ffffff;
+    transform: rotate(45deg);
+  }
+}
+
+.details {
+  margin-top: 1.5rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.5rem;
+  background: #f9fafb;
+  color: #374151;
+  text-align: left;
+  font-size: 0.75rem;
+
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  pre {
+    margin: 0.6rem 0 0;
+    overflow: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .wrapper {
+    padding: 1.25rem;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .visual {
+    min-height: 13.8rem;
+    padding: 2.5rem 1.25rem;
+  }
+
+  .code {
+    font-size: 4rem;
+  }
+
+  .content {
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+
+  .title,
+  .description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .actions {
+    justify-content: center;
+  }
+
+  .buttonPrimary,
+  .buttonSecondary {
+    width: 100%;
+    justify-content: center;
+  }
+}

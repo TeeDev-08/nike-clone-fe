@@ -1,0 +1,65 @@
+.page-404 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  .page-404__ops {
+    margin-top: 2rem;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #221f1e;
+    font-family: var(--font-MTDValky);
+    text-align: center;
+    @media screen and (max-width: 600px) {
+      font-size: 3.7rem;
+      margin-top: 1.8rem;
+    }
+  }
+  .page-404_content_logo {
+    img {
+      width: 65rem;
+      height: 36rem;
+      object-fit: contain;
+      margin: 0 auto;
+      @media screen and (max-width: 600px) {
+        width: 23.6rem;
+        height: 13.7rem;
+      }
+    }
+  }
+  .page-404__title {
+    font-weight: 400;
+    font-size: 1.6rem;
+    color: #696969;
+    text-align: center;
+    margin-top: 1rem;
+  }
+  .page-404__btn {
+    width: 16.7rem;
+    height: 5.4rem;
+    background: #da8687;
+    color: #ffffff;
+    font-family: var(--font-MTDValky);
+    font-weight: 700;
+    font-size: 1.6rem;
+    padding: 0 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 3rem;
+    text-decoration: none;
+    margin: 0 auto;
+    margin-top: 4rem;
+    cursor: pointer;
+    @media screen and (max-width: 600px) {
+      width: 11.7rem;
+      height: 4.4rem;
+      font-size: 1.4rem;
+      margin-top: 3rem;
+    }
+    &:hover,
+    &:active {
+      filter: brightness(1.1);
+    }
+  }
+}

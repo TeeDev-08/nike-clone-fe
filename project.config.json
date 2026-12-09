@@ -1,0 +1,11 @@
+{
+  "slug": "vam-sat",
+  "siteName": "Vàm Sát",
+  "description": "Vàm Sát là không gian ẩm thực, tiệc cưới, hội nghị và sự kiện tại Công viên Văn hóa Đầm Sen, TP.HCM.",
+  "locales": ["vi", "en"],
+  "defaultLocale": "vi",
+  "ogLocale": "vi_VN",
+  "homePage": "trang-chu", 
+  "themeColor": "#FFE0E0",
+  "authEnabled": true  
+}

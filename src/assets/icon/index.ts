@@ -1,0 +1,11 @@
+export { default as MapIcon } from './mapIcon';
+export { default as PhoneIcon } from './phoneIcon';
+export { default as ArrowLeftIcon } from './ArrowLeft';
+export { default as ArrowRightIcon } from './ArrowRight';
+export { default as ZaloIcon } from './ZaloIcon';
+export { default as YoutubeIcon } from './YoutubeIcon';
+export { default as MessengerIcon } from './MessengerIcon';
+export { default as TiktokIcon } from './TiktokIcon';
+export { default as FacebookIcon } from './FacebookIcon';
+export { default as InstagramIcon } from './InstagramIcon';
+export { default as PhoneIcon2 } from './PhoneIcon2';

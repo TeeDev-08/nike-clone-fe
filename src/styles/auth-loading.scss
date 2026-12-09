@@ -1,0 +1,46 @@
+// Overlay loading khi người đã đăng nhập tải trang, viết bằng CSS thuần để có mặt ngay từ lần paint đầu (trước cả
+// hydrate): script trong layout gắn thuộc tính `data-auth-loading` lên <html> khi có cookie cờ đăng nhập
+// (xem src/shared/lib/authSession.ts), Providers gỡ thuộc tính này khi getProfile xong. Phải là style toàn cục vì
+// phần tử gốc là <html>, không bọc được trong class cha như các file SCSS khác.
+
+// Đường thoát không cần JS: nếu bundle lỗi/không tải được hoặc getProfile treo, overlay tự ẩn sau 10s
+// thay vì che trang mãi mãi (đổi thời gian thì đổi ở cả 2 animation `auth-loading-fallback` bên dưới).
+@keyframes auth-loading-fallback {
+  to {
+    visibility: hidden;
+  }
+}
+
+@keyframes auth-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+html[data-auth-loading]::before,
+html[data-auth-loading]::after {
+  content: '';
+  position: fixed;
+  z-index: 9999;
+}
+
+html[data-auth-loading]::before {
+  inset: 0;
+  background: #fff;
+  animation: auth-loading-fallback 0s linear 10s forwards;
+}
+
+html[data-auth-loading]::after {
+  top: 50%;
+  left: 50%;
+  // px thay vì rem vì root font-size đổi theo breakpoint, còn spinner luôn cố định 64px.
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  // Path của icon LoadingOutlined (antd).
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Cpath fill='%23DA8687' d='M988 548c-19.9 0-36-16.1-36-36 0-59.4-11.6-117-34.6-171.3a440.45 440.45 0 00-94.3-139.9 437.71 437.71 0 00-139.9-94.3C629 83.6 571.4 72 512 72c-19.9 0-36-16.1-36-36s16.1-36 36-36c69.1 0 136.2 13.5 199.3 40.3C772.3 66 827 103 874 150c47 47 83.9 101.8 109.7 162.7 26.7 63.1 40.2 130.2 40.2 199.3.1 19.9-16 36-35.9 36z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  animation:
+    auth-loading-spin 1s linear infinite,
+    auth-loading-fallback 0s linear 10s forwards;
+}

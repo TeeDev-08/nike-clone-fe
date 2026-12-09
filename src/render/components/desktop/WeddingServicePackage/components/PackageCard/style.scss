@@ -1,0 +1,114 @@
+.wedding-service-package-card {
+  position: relative;
+  display: flex;
+  min-height: 29.8rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1.5rem;
+  width: 100%;
+  padding: 5rem 1.5rem 4.5rem;
+  overflow: hidden;
+  background: #ffffff;
+  color: #3b3b3b;
+  text-align: center;
+
+  .wedding-service-package-card__title {
+    margin: 0;
+    color: #3b3b3b;
+    font-family: var(--font-MTDValky) !important;
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 3rem;
+    min-height: 3rem;
+  }
+
+  .wedding-service-package-card__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.65rem;
+    width: 100%;
+  }
+
+  .wedding-service-package-card__price {
+    margin: 0;
+    color: #3b3b3b;
+    font-family: var(--font-MTDValky) !important;
+    font-size: 5rem;
+    font-weight: 700;
+    line-height: 5.7rem;
+    min-height: 5.7rem;
+    white-space: nowrap;
+  }
+
+  .wedding-service-package-card__unit {
+    margin: 0;
+    color: #aaaaaa;
+    font-family: var(--font-manrope), sans-serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    line-height: 1.6rem;
+    min-height: 1.6rem;
+  }
+
+  .wedding-service-package-card__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: auto;
+    color: #3b3b3b;
+    font-family: var(--font-MTDValky) !important;
+    font-size: 1.8rem;
+    font-weight: 700;
+    // line-height: 2.88rem;
+    min-height: 2.88rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .wedding-service-package-card__cta:hover,
+  .wedding-service-package-card__cta:focus {
+    color: #d6a680;
+  }
+
+  .wedding-service-package-card__cta--disabled {
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .wedding-service-package-card__cta--disabled:hover,
+  .wedding-service-package-card__cta--disabled:focus {
+    color: #3b3b3b;
+  }
+}
+
+.wedding-service-package-card.wedding-service-package-card--featured {
+  box-shadow: 0 1.2rem 4rem rgba(0, 0, 0, 0.03);
+
+  .wedding-service-package-card__price {
+    color: #d6a680;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .wedding-service-package-card {
+    min-height: 26rem;
+
+    .wedding-service-package-card__price {
+      font-size: 4rem;
+    }
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .wedding-service-package-card {
+    min-height: 21.1rem;
+    padding: 5rem 1.5rem 2.8rem;
+  }
+
+  .wedding-service-package-card__price {
+    font-size: 4rem;
+    line-height: 5.7rem;
+  }
+}

@@ -1,0 +1,86 @@
+.my-pagination.ant-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.my-pagination.ant-pagination .ant-pagination-item,
+.my-pagination.ant-pagination .ant-pagination-prev,
+.my-pagination.ant-pagination .ant-pagination-next,
+.my-pagination.ant-pagination .ant-pagination-jump-prev,
+.my-pagination.ant-pagination .ant-pagination-jump-next {
+  width: 5.4rem;
+  min-width: 5.4rem;
+  height: 5.4rem;
+  margin: 0;
+  border: 1px solid #b2b2b2;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: #282828;
+  font-family: var(--font-manrope) !important;
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.my-pagination.ant-pagination .ant-pagination-prev.ant-pagination-disabled {
+  display: none;
+}
+
+.my-pagination.ant-pagination .ant-pagination-item a,
+.my-pagination.ant-pagination .ant-pagination-prev button,
+.my-pagination.ant-pagination .ant-pagination-next button {
+  width: 100%;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  font-family: var(--font-manrope) !important;
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.my-pagination.ant-pagination .ant-pagination-item-active {
+  border-color: #282828;
+  background: #282828;
+  color: #fff;
+}
+
+.my-pagination.ant-pagination .ant-pagination-item-active a {
+  color: #fff;
+}
+
+.my-pagination.ant-pagination .ant-pagination-item:hover,
+.my-pagination.ant-pagination .ant-pagination-prev:hover,
+.my-pagination.ant-pagination .ant-pagination-next:hover {
+  border-color: #282828;
+}
+
+.my-pagination__arrow {
+  width: 2.4rem;
+  height: 2.4rem;
+  color: currentColor;
+}
+
+.my-pagination__arrow--left {
+  transform: rotate(180deg);
+}
+
+@media screen and (max-width: 600px) {
+  .my-pagination.ant-pagination .ant-pagination-item,
+  .my-pagination.ant-pagination .ant-pagination-prev,
+  .my-pagination.ant-pagination .ant-pagination-next,
+  .my-pagination.ant-pagination .ant-pagination-jump-prev,
+  .my-pagination.ant-pagination .ant-pagination-jump-next {
+    width: 4rem;
+    min-width: 4rem;
+    height: 4rem;
+  }
+}
