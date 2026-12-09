@@ -50,6 +50,8 @@ next-env.d.ts
 markdown.md
 .env
 .env.test
+.env.development
+.env.*
 
 # Ngày 3 rollout — file test local, chứa secret copy từ .env, không commit
 docker-compose.test.yml
