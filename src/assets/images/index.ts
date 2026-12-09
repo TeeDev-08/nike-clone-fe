@@ -20,5 +20,5 @@ export const bgOverlay = pathImage + '/bg-overlay.webp';
 export const img_404 = pathImage + '/img_404.webp';
 export const flowerAboutUs = pathImage + '/flower-about-us.webp';
 export const bgEmpty = pathImage + '/bg-empty.webp';
-export const loginHero = pathImage + '/login-hero.png';
+export const loginHero = pathImage + '/login-hero.webp';
 export const loginLogo = pathImage + '/login-logo.png';

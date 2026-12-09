@@ -52,6 +52,15 @@
 
   .login-hero__image {
     object-fit: contain;
+    transform-origin: 50% 70%;
+    animation: login-hero-wobble 3s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .login-hero__image {
+      animation: none;
+    }
   }
 
   // Tablet: banner nằm trên form, chữ bên trái, ảnh bên phải.
@@ -82,5 +91,17 @@
   // Mobile: bỏ panel, form chiếm toàn màn hình.
   @media only screen and (max-width: 600px) {
     display: none;
+  }
+}
+
+@keyframes login-hero-wobble {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+
+  50% {
+    transform: translateY(-1.4rem) rotate(3deg);
   }
 }
