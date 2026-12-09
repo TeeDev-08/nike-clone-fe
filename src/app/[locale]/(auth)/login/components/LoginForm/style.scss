@@ -1,0 +1,215 @@
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+  width: 100%;
+  max-width: 44rem;
+
+  .login-form__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  // Badge chỉ hiện trên mobile (desktop/tablet đã có trong panel hero).
+  .login-form__badge {
+    display: none;
+    align-self: flex-start;
+    padding: 0.4rem 1.2rem;
+    border-radius: 99.9rem;
+    background: var(--loginAccent);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--loginInk);
+  }
+
+  .login-form__title {
+    margin: 0;
+    font-family: var(--font-oswald), sans-serif;
+    font-size: 4.4rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: var(--loginInk);
+  }
+
+  .login-form__subtitle {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.5;
+    color: var(--loginMuted);
+  }
+
+  .login-form__alert.ant-alert {
+    align-items: flex-start;
+    padding: 1.2rem 1.4rem;
+    border: 1px solid var(--loginErrorBorder);
+    border-radius: 1.2rem;
+    background: var(--loginErrorBg);
+    font-size: 1.4rem;
+    line-height: 1.5;
+    color: var(--loginError);
+
+    .ant-alert-title,
+    .ant-alert-icon {
+      color: var(--loginError);
+    }
+  }
+
+  .login-form__form {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .login-form__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+
+    .ant-form-item {
+      margin: 0;
+    }
+  }
+
+  .login-form__label-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .login-form__label {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--loginInk);
+  }
+
+  .login-form__forgot {
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--loginInk);
+
+    &:hover {
+      color: var(--loginMuted);
+    }
+  }
+
+  .login-form__input.ant-input,
+  .login-form__input.ant-input-affix-wrapper {
+    height: 5.2rem;
+    padding: 0 1.6rem;
+    border: 0.15rem solid var(--loginBorder);
+    border-radius: 1.2rem;
+    background: var(--colorWhite);
+    font-family: inherit;
+    font-size: 1.6rem;
+    color: var(--loginInk);
+    box-shadow: none;
+
+    input.ant-input {
+      font-family: inherit;
+      font-size: 1.6rem;
+      color: var(--loginInk);
+    }
+
+    &:hover {
+      border-color: var(--loginBorder);
+    }
+
+    &:focus,
+    &:focus-within {
+      border-color: var(--loginBorder);
+      box-shadow: 0 0 0 0.3rem var(--loginAccentRing);
+    }
+  }
+
+  .ant-form-item-has-error {
+    .login-form__input.ant-input,
+    .login-form__input.ant-input-affix-wrapper {
+      border-color: var(--loginError);
+    }
+  }
+
+  .ant-form-item-explain-error {
+    margin-top: 0.8rem;
+    font-size: 1.3rem;
+    color: var(--loginError);
+  }
+
+  .login-form__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    margin-right: -1.2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 1rem;
+    background: transparent;
+    color: var(--loginMuted);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--loginSoft);
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 0.3rem var(--loginAccentRing);
+    }
+  }
+
+  .login-form__submit.ant-btn {
+    height: 5.2rem;
+    border: 0;
+    background: var(--loginInk);
+    font-family: inherit;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--colorWhite);
+    box-shadow: none;
+
+    &:not(:disabled):hover {
+      background: var(--loginInk);
+      color: var(--colorWhite);
+      opacity: 0.88;
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 0.3rem var(--loginAccentRing);
+    }
+
+    &.ant-btn-loading {
+      opacity: 0.7;
+    }
+  }
+
+  // Link "Đăng ký" ở cuối form chỉ hiện trên mobile (desktop/tablet nằm ở header).
+  .login-form__register {
+    display: none;
+    margin: 0;
+    text-align: center;
+    font-size: 1.4rem;
+    color: var(--loginMuted);
+
+    a {
+      font-weight: 600;
+      color: var(--loginInk);
+    }
+  }
+
+  @media only screen and (max-width: 600px) {
+    .login-form__badge {
+      display: inline-block;
+    }
+
+    .login-form__title {
+      font-size: 4rem;
+    }
+
+    .login-form__register {
+      display: block;
+    }
+  }
+}

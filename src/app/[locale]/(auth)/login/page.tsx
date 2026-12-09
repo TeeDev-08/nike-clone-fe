@@ -1,8 +1,13 @@
+import { BeVietnamPro } from '@assets/fonts/BeVietnamPro';
+import { Oswald } from '@assets/fonts/Oswald';
 import { CONFIG } from '@config';
 import { withLocalePath } from '@shared/lib/localePath';
 import type { Metadata } from 'next';
 
-import LoginClient from './LoginClient';
+import LoginForm from './components/LoginForm';
+import LoginHeader from './components/LoginHeader';
+import LoginHero from './components/LoginHero';
+import './login.scss';
 
 const AUTH_PATH = 'login';
 
@@ -25,6 +30,16 @@ export async function generateMetadata({
   };
 }
 
-export default async function LoginPage({ params }: { params: Promise<{ locale: string }> }) {
-  return <LoginClient />;
+export default function LoginPage() {
+  return (
+    <div className={`login-page ${Oswald.variable} ${BeVietnamPro.variable}`}>
+      <LoginHeader />
+      <main className="login-page__main">
+        <LoginHero />
+        <section className="login-page__form">
+          <LoginForm />
+        </section>
+      </main>
+    </div>
+  );
 }
